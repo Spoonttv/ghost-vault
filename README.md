@@ -1,3 +1,5 @@
+[English version](README.en.md)
+
 # Ghost Vault
 
 **Un coffre-fort numérique pour les données les plus sensibles des entreprises, gardé par des agents d'intelligence artificielle.**
