@@ -1,22 +1,27 @@
 # Ghost Vault
 
-**A secrets vault guarded by agents, with split keys and decoys.**
+**Un coffre-fort numérique pour les données les plus sensibles des entreprises, gardé par des agents d'intelligence artificielle.**
 
-*A project by Glava Volya (Spoon)*
+*Un projet de Glava Volya (Spoon)*
 
-Ghost Vault protects sensitive data with three principles, combined in a new way:
+## Le principe
 
-## 1. Two keys out of three
-The master key is split into three shares. Two are needed to open the vault, and a single share reveals nothing. No one can open it alone. The same mechanism also lets you pass access on to someone you trust.
+Brevets, dossiers bancaires, documents stratégiques : Ghost Vault les met à l'abri sur le serveur de l'entreprise. Rien ne sort du coffre sans l'accord de deux personnes, par exemple le dirigeant et le directeur. Une clé de recours permet de retrouver ou de remplacer une clé perdue.
 
-## 2. Decoys that are real vaults
-Around the real server sit indistinguishable copies, each with its own encryption and fake data. Breaking a decoy reveals nothing about the mother server, and any contact raises the alarm.
+Des agents IA surveillent le coffre en permanence, apprennent de chaque tentative d'intrusion et ne laissent personne lire son contenu, pas même l'administrateur. Un fichier n'est lisible qu'à la sortie légitime, et il ne reste utilisable que pendant une durée limitée.
 
-## 3. Agents that guard without being able to read
-Local AI agents watch every access and flag anything suspicious, while never holding a key or any data.
+## Une défense en profondeur
 
-## Current status
-A prototype running on a personal server (Proxmox), with OpenBao for the vault, OpenCanary for the decoys, and Ollama for the agents. Fake data only. The cryptography relies on proven open-source libraries, never on home-made code.
+Autour du vrai coffre, des leurres déclenchent l'alerte au moindre contact. Le disque est protégé contre le vol physique, et des sauvegardes chiffrées partent vers la banque de données choisie par le client.
 
-## What's next
-Make the decoys perfectly indistinguishable from the real server, and design the vault from the ground up to resist future quantum computers.
+## Un produit clé en main
+
+Un logiciel que le client configure lui-même, sans jamais pouvoir entrer dans le coffre. En option : une clé physique sur carte à casser en deux.
+
+## État actuel
+
+Prototype fonctionnel, testé avec des données fictives. Le chiffrement repose sur des bibliothèques open source éprouvées, jamais sur du code maison.
+
+## Licence
+
+Tous droits réservés. Ce dépôt est une vitrine : le code n'est ni publié ni réutilisable sans l'accord écrit de l'auteur.
