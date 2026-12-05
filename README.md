@@ -12,6 +12,30 @@ Brevets, dossiers bancaires, documents stratégiques : Ghost Vault les met à l'
 
 Des agents IA surveillent le coffre en permanence, apprennent de chaque tentative d'intrusion et ne laissent personne lire son contenu, pas même l'administrateur. Un fichier n'est lisible qu'à la sortie légitime, et il ne reste utilisable que pendant une durée limitée.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Entreprise["Serveur de l'entreprise"]
+        direction LR
+        subgraph Coffre["Coffre"]
+            D[("Données chiffrées")]
+        end
+        A{{"Agents IA de surveillance"}}
+        L1["Leurre"] & L2["Leurre"]
+    end
+    Dir(["Dirigeant"]) -- approbation --> V{"Double accord"}
+    Dirr(["Directeur"]) -- approbation --> V
+    R(["Clé de recours"]) -. remplace une clé perdue .-> V
+    V --> D
+    D -- "sortie légitime, durée limitée" --> U(["Destinataire"])
+    A -. surveillent .-> Coffre
+    L1 & L2 -. alerte au moindre contact .-> A
+    D -- sauvegardes chiffrées --> B[("Banque de données du client")]
+```
+
+*Schéma de principe : il ne décrit ni le code, ni l'infrastructure réelle.*
+
 ## Une défense en profondeur
 
 Autour du vrai coffre, des leurres déclenchent l'alerte au moindre contact. Le disque est protégé contre le vol physique, et des sauvegardes chiffrées partent vers la banque de données choisie par le client.
@@ -26,4 +50,4 @@ Prototype fonctionnel, testé avec des données fictives. Le chiffrement repose 
 
 ## Licence
 
-Tous droits réservés. Ce dépôt est une vitrine : le code n'est ni publié ni réutilisable sans l'accord écrit de l'auteur.
+Tous droits réservés. Ce dépôt est une vitrine : le code n'est ni publié ni réutilisable sans l'accord écrit de l'auteur. Voir [LICENSE](LICENSE).
